@@ -14,6 +14,7 @@ Production-ready BSP for the JC4880P433C development board with ESP32-P4, featur
 | **Interface** | MIPI-DSI 2-lane, RGB565 color |
 | **I2C** | SCL=GPIO8, SDA=GPIO7 (shared bus, external pull-ups) |
 | **Power** | LDO ch3: 2500mV for MIPI PHY |
+| **Audio** | ES8311 Audio Codec |
 
 ## ✨ Features
 
@@ -24,6 +25,7 @@ Production-ready BSP for the JC4880P433C development board with ESP32-P4, featur
 - 🎨 **LVGL Integration**: Direct esp_lvgl_port support with DSI configuration
 - 💾 **SPIFFS Support**: Auto-format on first boot for seamless user experience
 - 🔌 **Shared I2C Bus**: Centralized I2C management for touch and camera peripherals
+- 🔉 **ES8311 Audio Codec**: I2C & I2S communication
 - 📦 **Modular Architecture**: Swappable components (display/touch/camera) vs integrated (SPIFFS/audio/RS485)
 
 ## 📦 Installation
@@ -65,6 +67,7 @@ These components can be swapped by developers for alternative hardware:
 | **Display** | `bsp_display.c` | ST7701S LCD with MIPI-DSI, backlight control, LVGL integration |
 | **Touch** | `bsp_touch.c` | GT911 capacitive touch controller via I2C |
 | **Camera** | `bsp_camera.c` | OV02C10 camera sensor with I2C control |
+| **Audio** | `bsp_audio.c` | ES8311 audio codec with I2C and I2S |
 | **I2C Bus** | `bsp_i2c.c` | Shared I2C bus manager for touch and camera |
 
 ### Integrated Components (Soldered to Board)
@@ -72,7 +75,7 @@ These components are part of the JC4880P433C board design:
 
 | Module | File | Description |
 |--------|------|-------------|
-| **Board BSP** | `jc4880p433c_bsp.c` | SPIFFS storage, SD card slot, audio codec, RS485 interface |
+| **Board BSP** | `jc4880p433c_bsp.c` | SPIFFS storage, SD card slot, RS485 interface |
 
 This architecture allows developers to:
 - 🔄 Swap display panels without touching board-level code
@@ -270,12 +273,14 @@ Access via `idf.py menuconfig` → `Component config` → `Board Support Package
 esp32_p4_jc4880p433c_bsp/
 ├── src/
 │   ├── bsp_display.c       # Display hardware (ST7701S MIPI-DSI, backlight)
+│   ├── bsp_audio.c         # Audio hardware (ES8311 via I2C and I2S)
 │   ├── bsp_touch.c         # Touch controller (GT911 via I2C)
 │   ├── bsp_camera.c        # Camera sensor (OV02C10 via I2C)
 │   ├── bsp_i2c.c           # Shared I2C bus manager
 │   └── jc4880p433c_bsp.c   # Board integration (SPIFFS, SD, audio, RS485)
 ├── include/bsp/
 │   ├── display.h           # Display API
+│   ├── audio.h             # Audio API
 │   ├── touch.h             # Touch API
 │   ├── camera.h            # Camera API
 │   └── esp-bsp.h           # Main BSP header
@@ -307,7 +312,12 @@ esp32_p4_jc4880p433c_bsp/
 - **Clock Speed**: 400kHz
 - **Pull-ups**: External hardware pull-ups (internal disabled)
 - **Glitch Filter**: 7 clock cycles
-- **Shared Devices**: GT911 touch (0x14/0x5D), OV02C10 camera (0x36)
+- **Shared Devices**: GT911 touch (0x14/0x5D), OV02C10 camera (0x36), ES8311 (0x18)
+
+### I2S Configuration
+- **Port**: I2S0
+- **Role**: Master
+- **Format**: MSB
 
 ## 🐛 Troubleshooting
 
@@ -344,11 +354,14 @@ esp32_p4_jc4880p433c_bsp/
 - **esp_lvgl_port**: v2.6.2 (LVGL integration)
 - **esp_driver_i2c**: ESP-IDF I2C master driver
 - **esp_driver_ledc**: ESP-IDF LEDC PWM driver (backlight control)
+- **esp_driver_i2s**: ESP-IDF I2S driver
+- **esp_codec_dev**: ESP-IDF audio codec support
 
 ## 📚 References
 
 - [ST7701S Datasheet](https://www.sitronix.com.tw/en/product/Driver/mobile_display.html)
 - [GT911 Datasheet](https://github.com/goodix/gt9xx_driver)
+- [ES8311 Datasheet](https://dl.espressif.com/dl/schematics/Audio_ES8311.pdf)
 - [ESP32-P4 MIPI-DSI](https://docs.espressif.com/projects/esp-idf/en/latest/esp32p4/api-reference/peripherals/lcd/mipi_dsi.html)
 - [ESP-IDF I2C Driver](https://docs.espressif.com/projects/esp-idf/en/latest/esp32p4/api-reference/peripherals/i2c.html)
 
@@ -372,4 +385,4 @@ Contributions are welcome! Please submit issues or pull requests on GitHub.
 
 ---
 
-**Status**: ✅ Production Ready | **Last Updated**: October 13, 2025
+**Status**: ✅ Production Ready | **Last Updated**: May 22, 2026
