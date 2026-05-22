@@ -68,16 +68,4 @@ esp_err_t bsp_sdcard_mount(void)
     return ESP_OK;
 }
 
-/**
- * @brief Initialize audio codec
- * 
- * TODO: Implement audio codec initialization for integrated speaker/microphone.
- * 
- * @return esp_err_t ESP_OK on success
- */
-esp_err_t bsp_extra_codec_init(void)
-{
-    // TODO: Implement audio codec initialization
-    ESP_LOGW(TAG, "Audio codec init not yet implemented");
-    return ESP_OK;
-}
+
