@@ -210,7 +210,8 @@ lv_display_t *bsp_display_start_with_config(const bsp_display_cfg_t *cfg)
         .dpi_clk_src = MIPI_DSI_DPI_CLK_SRC_DEFAULT,
         .dpi_clock_freq_mhz = CONFIG_BSP_JC4880P443C_DPI_CLOCK_MHZ,
         .virtual_channel = 0,
-        .pixel_format = LCD_COLOR_PIXEL_FORMAT_RGB565,
+        .in_color_format = LCD_COLOR_FMT_RGB565,
+        .out_color_format = LCD_COLOR_FMT_RGB565,
         .num_fbs = CONFIG_BSP_JC4880P443C_NUM_FB,
         .video_timing = {
             .h_size = CONFIG_BSP_JC4880P443C_LCD_H_RES,
@@ -222,7 +223,6 @@ lv_display_t *bsp_display_start_with_config(const bsp_display_cfg_t *cfg)
             .vsync_back_porch = 8,
             .vsync_front_porch = 166,
         },
-        .flags = { .use_dma2d = true },
     };
 
     st7701_vendor_config_t vendor_config = {
