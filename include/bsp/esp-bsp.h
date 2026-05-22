@@ -16,6 +16,7 @@
 #include "driver/i2c_master.h"
 #include "hal/lcd_types.h"
 #include "bsp/config.h"
+#include "bsp/audio.h"
 #include "bsp/display.h"
 
 #if CONFIG_BSP_TOUCH_ENABLED
@@ -87,18 +88,6 @@ extern "C" {
 #define BSP_LCD_TOUCH_INT               (GPIO_NUM_NC)
 /** @} */ // end of display
 
-/** @defgroup g03_audio Audio
- *  @brief Audio BSP API  
- *  @{
- */
-/* I2S GPIO pins (board specific - not configurable) */
-#define BSP_I2S_SCLK                    (GPIO_NUM_12)
-#define BSP_I2S_MCLK                    (GPIO_NUM_13)
-#define BSP_I2S_LCLK                    (GPIO_NUM_10)
-#define BSP_I2S_DOUT                    (GPIO_NUM_9)
-#define BSP_I2S_DSIN                    (GPIO_NUM_48)
-#define BSP_POWER_AMP_IO                (GPIO_NUM_11)
-/** @} */ // end of audio
 
 /**************************************************************************************************
  *  BSP Public API
@@ -140,9 +129,6 @@ lv_display_t *bsp_display_start(void);
 lv_display_t *bsp_display_start_with_config(const bsp_display_cfg_t *cfg);
 bool bsp_display_lock(uint32_t timeout_ms);
 void bsp_display_unlock(void);
-
-/* Audio extra API (stubbed for now) */
-esp_err_t bsp_extra_codec_init();
 
 #ifdef __cplusplus
 }
